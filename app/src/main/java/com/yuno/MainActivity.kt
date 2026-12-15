@@ -169,6 +169,7 @@ enum class Tab(val label: String, val icon: ImageVector, val selectedIcon: Image
     Shorts("Shorts", SfIcons.Shorts, SfIcons.Shorts, 0.85f),
     Subscriptions("Subscriptions", SfIcons.Subscriptions, SfIcons.Subscriptions, 1.08f),
     Library("Library", YunoIcons.TabLibrary, YunoIcons.TabLibrary, 0.84f),
+    EditsGo("Edits Go", YunoIcons.Home, YunoIcons.Home),
 }
 
 /** Backdrop the nav samples for liquid glass. */
@@ -613,6 +614,7 @@ fun YunoApp() {
                             overlayBottom = stackBottom + NavHeight + 28.dp,
                             onChannel = ::showChannel,
                         )
+                        Tab.EditsGo -> EditsGoScreen(contentPadding)
                         Tab.Library -> LibraryScreen(
                             lib, contentPadding, onOpen = player::open,
                             onOpenPlaylist = { navigator.push(AppRoute.Playlist(it)) },
